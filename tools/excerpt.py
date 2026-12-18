@@ -81,15 +81,14 @@ def best_window(text, spans, lesson_terms):
                         best, best_key = (i, j), key
         if best and best_key[0] >= 2:
             return sents[best[0]][0], sents[best[1]][1]
-    # only one lesson word (or words too far apart): sentence before + sentence + sentence after
+    # only one lesson word (or words too far apart): just ONE real sentence holding it,
+    # preferring a sentence of normal length (about 8-45 words)
+    best, best_key = None, None
     for k, h in enumerate(hits):
         if h:
-            i, j = max(0, k - 1), min(len(sents) - 1, k + 1)
-            while sum(wc[i:j + 1]) > MAX_WORDS and j > k:
-                j -= 1
-            while sum(wc[i:j + 1]) > MAX_WORDS and i < k:
-                i += 1
-            if sum(wc[i:j + 1]) > MAX_WORDS + 60:  # one giant sentence: skip
-                return None
-            return sents[i][0], sents[j][1]
-    return None
+            key = (8 <= wc[k] <= 45, -abs(wc[k] - 22))
+            if best_key is None or key > best_key:
+                best, best_key = k, key
+    if best is None or wc[best] > 70 or wc[best] < 5:
+        return None
+    return sents[best][0], sents[best][1]

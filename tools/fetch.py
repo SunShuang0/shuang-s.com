@@ -39,9 +39,11 @@ DATA = os.path.join(ROOT, "reader", "data")
 VOCAB_TXT = os.path.join(TOOLS, "vocabulary_by_lesson.txt")
 STATE = os.path.join(TOOLS, "state.json")
 
-TARGET = 15          # articles wanted per word (reader needs 10 different ones)
-KEEP_PER_TERM = 20   # excerpts kept per word in a lesson file
-MAX_ITEMS = 450      # excerpts kept per lesson file
+TARGET = 30          # articles wanted per word (reader needs 10 different ones, some words more)
+KEEP_MULTI = 25      # passages (2+ lesson words) kept per word
+KEEP_SINGLE = 30     # single sentences kept per word
+MAX_MULTI = 450      # passages kept per lesson file
+STATE_VERSION = 2    # bump to search every lesson word again
 GDELT_REFRESH_DAYS = 30
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/124.0 Safari/537.36 RealEnglishReader/1.0 (personal study)")
@@ -205,6 +207,7 @@ class Gdelt:
     def __init__(self, budget):
         self.budget, self.last = budget, 0.0
         self.robots = {}
+        self.failures = 0
 
     @staticmethod
     def term_query(term, max_alts=5):
@@ -222,22 +225,29 @@ class Gdelt:
         return core + " sourcelang:english"
 
     def search(self, q, maxrecords=75):
-        if not self.budget.can_gdelt():
-            return None
-        wait = 5.5 - (time.time() - self.last)
-        if wait > 0:
-            time.sleep(wait)
-        self.last = time.time()
         params = {"query": q, "mode": "artlist", "maxrecords": maxrecords, "format": "json",
                   "timespan": "3months", "sort": "hybridrel"}
-        try:
-            code, body = http_get(self.URL, params)
-        except requests.RequestException as e:
-            print("  gdelt error", e)
-            return []
-        self.budget.gdelt_used += 1
-        if code != 200:
-            print("  gdelt HTTP", code, body[:160])
+        for attempt in range(3):
+            if not self.budget.can_gdelt() or self.failures >= 4:
+                return None
+            wait = 12 - (time.time() - self.last)
+            if wait > 0:
+                time.sleep(wait)
+            self.last = time.time()
+            try:
+                code, body = http_get(self.URL, params)
+            except requests.RequestException as e:
+                code, body = 0, str(e)
+            self.budget.gdelt_used += 1
+            if code == 200:
+                self.failures = 0
+                break
+            print("  gdelt problem (%s): %s" % (code, body[:90].strip()))
+            time.sleep(30 * (attempt + 1))
+        else:
+            self.failures += 1
+            if self.failures >= 4:
+                print("  gdelt keeps refusing; skipping it for the rest of this run")
             return []
         try:
             arts = json.loads(body).get("articles", [])
@@ -332,18 +342,24 @@ class Store:
     def prune(self, L):
         lt = set(self.lesson_terms[L])
         items = self.get(L)["items"]
-
-        def score(it):
-            k = set(m[2] for m in it["m"]) & lt
-            return (len(k), -it["w"])
-        items.sort(key=score, reverse=True)
+        own = lambda it: set(m[2] for m in it["m"]) & lt
+        multi = [it for it in items if len(own(it)) >= 2]
+        single = [it for it in items if len(own(it)) == 1]
+        multi.sort(key=lambda it: (len(own(it)), it["w"]), reverse=True)
         kept, per = [], {}
-        for it in items:
-            k = set(m[2] for m in it["m"]) & lt
-            if any(per.get(i, 0) < KEEP_PER_TERM for i in k) and len(kept) < MAX_ITEMS:
+        for it in multi:
+            k = own(it)
+            if len(kept) < MAX_MULTI and any(per.get(i, 0) < KEEP_MULTI for i in k):
                 kept.append(it)
                 for i in k:
                     per[i] = per.get(i, 0) + 1
+        single.sort(key=lambda it: abs(it["w"] - 22))  # normal-length sentences first
+        per1 = {}
+        for it in single:
+            i = next(iter(own(it)))
+            if per1.get(i, 0) < KEEP_SINGLE:
+                kept.append(it)
+                per1[i] = per1.get(i, 0) + 1
         self.get(L)["items"] = kept
 
     def save(self):
@@ -416,6 +432,9 @@ def consider(article, matcher, store, L, state, also_others=True):
 
 def run_lesson(L, store, matcher, state, guardian, gdelt, verbose=True):
     st = state["lessons"].setdefault(str(L), {"guardian": {}, "gdelt": {}})
+    if st.get("v", 1) < STATE_VERSION:  # settings changed: search every word again
+        st["guardian"], st["gdelt"], st["v"] = {}, {}, STATE_VERSION
+        st.pop("done", None)
     terms = [store.terms[i] for i in store.lesson_terms[L]]
     terms = [t for t in terms if t["queries"]]
     if verbose:
@@ -487,7 +506,7 @@ def run_lesson(L, store, matcher, state, guardian, gdelt, verbose=True):
     store.save()
     need_guardian = guardian.key and (not st.get("multi") or any(
         counts.get(t["id"], 0) < TARGET and str(t["id"]) not in st["guardian"] for t in terms))
-    if not need_guardian and not pending_gdelt:
+    if not need_guardian:  # GDELT is a bonus: it is retried monthly, it never blocks a lesson
         st["done"] = today()
     return st.get("done")
 
