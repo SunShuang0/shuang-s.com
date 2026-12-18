@@ -193,13 +193,13 @@ async function loadOnline(){
  return {results,errors:failures.length,failures};
 }
 function chooseLessonBatch(pool,lesson,preferNew=true){
- const terms=new Set(LESSONS[lesson]||[]),unique=new Map();for(const p of pool){if(!longEnough(p)||!permitted(p)||Number(p.lesson)!==lesson)continue;const hits=Object.keys(counted(p).counts).filter(k=>terms.has(k));if(!hits.length)continue;const key=p.url.replace(/#.*$/,'');const old=unique.get(key),read=readKeys.has(keyOf(p));if(!old||(!old.read&&(read||hits.length>old.hits.length)))unique.set(key,{p,hits,read});}
+ const terms=new Set(LESSONS[lesson]||[]),unique=new Map();for(const p of pool){if(!longEnough(p)||!permitted(p)||Number(p.lesson)!==lesson)continue;const hits=Object.keys(counted(p).counts).filter(k=>terms.has(k));if(!hits.length)continue;const key=p.url.replace(/#.*$/,'')+'|'+hits.slice().sort().join('|');const old=unique.get(key),read=readKeys.has(keyOf(p));if(!old||(!old.read&&(read||hits.length>old.hits.length)))unique.set(key,{p,hits,read});}
  const remain=[...unique.values()].map(x=>({...x,base:(x.hits.length>=5?100:0)+x.hits.length*2+preferenceScore(x.p)+(prefs.difficulty!=='all'?(difficultyOf(x.p)===prefs.difficulty?1:-1):0)+(preferNew&&!x.read?14:0)})),out=[],used=new Set(),sources=new Set();
  // Greedy vocabulary/source diversity, followed by every remaining result. No material-count ceiling.
  while(remain.length&&used.size<terms.size){let at=-1,score=-Infinity;for(let i=0;i<remain.length;i++){const x=remain[i],fresh=x.hits.filter(w=>!used.has(w));let value=fresh.length*1000+x.base+(sources.has(x.p.source)?0:3);if(value>score){at=i;score=value;}}if(at<0||!remain[at].hits.some(w=>!used.has(w)))break;const x=remain.splice(at,1)[0];out.push(x.p);sources.add(x.p.source);x.hits.forEach(w=>used.add(w));}
  remain.sort((a,b)=>b.base-a.base||a.p.title.localeCompare(b.p.title));return out.concat(remain.map(x=>x.p));
 }
-function showLessonBatch(ps,lesson){display(ps);for(const p of ps)lessonShown.add(lesson+':'+p.url);const n=aggregate(ps).size,total=(LESSONS[lesson]||[]).length;status('Lesson '+lesson+' · 已找到 '+n+'/'+total+' 个本课词汇 · 尚缺 '+(total-n)+' 个。');window.scrollTo(0,0);}
+function showLessonBatch(ps,lesson){display(ps);for(const p of ps)lessonShown.add(lesson+':'+p.url);const n=aggregate(ps).size,total=(LESSONS[lesson]||[]).length;status('Lesson '+lesson+' · 已找到 '+n+'/'+total+' 个本课词汇 · 尚缺 '+(total-n)+' 个 · '+new Set(ps.map(p=>p.url.replace(/#.*$/,''))).size+' 篇原文。');window.scrollTo(0,0);}
 async function nextLessonBatch(force=false){if(busy)return;const lesson=activeLesson,terms=LESSONS[lesson]||[];if(!lesson||!terms.length)return;
  let local=chooseLessonBatch([...saved,...records,...(sessionLessonPool.get(lesson)||[])],lesson);if(!force&&sessionLessonPool.has(lesson)&&aggregate(local).size===terms.length){showLessonBatch(local,lesson);return;}
  if(local.length)showLessonBatch(local,lesson);
@@ -207,16 +207,24 @@ async function nextLessonBatch(force=false){if(busy)return;const lesson=activeLe
  try{const sourceList=prefs.sources.slice(),jobs=sourceList.map((source,i)=>requestPassages(source,terms.slice(0,8),prefs.topics.length?prefs.topics[i%prefs.topics.length]:'',lesson));const replies=await Promise.allSettled(jobs);let candidates=replies.flatMap(r=>r.status==='fulfilled'?r.value.entries||[]:[]);
  let group=chooseLessonBatch([...local,...candidates],lesson);if(group.length<10&&prefs.topics.length){const rr=await Promise.allSettled(sourceList.filter(id=>SOURCES.find(s=>s.id===id)?.feed).map(source=>requestPassages(source,terms.slice(0,8),'',lesson)));candidates.push(...rr.flatMap(r=>r.status==='fulfilled'?r.value.entries||[]:[]));group=chooseLessonBatch([...local,...candidates],lesson);}
  // Search archive endpoints specifically for words absent from the returned excerpts.
- const covered=aggregate(group),missing=terms.filter(t=>!covered.has(t));
  const searchable=sourceList.filter(id=>['metro','grist','globalvoices'].includes(id));
- if(missing.length&&searchable.length){
-  status('正在专门搜索尚未覆盖的 '+missing.length+' 个词…');
-  const tried=searchAttempts.get(lesson)||new Map();searchAttempts.set(lesson,tried);
-  const next=missing.slice().sort((a,b)=>(tried.get(a)||0)-(tried.get(b)||0)||b.split(' ').length-a.split(' ').length);
-  const focusedJobs=searchable.map((source,i)=>({source,terms:next.slice(i*5,i*5+5)})).filter(j=>j.terms.length);
-  for(const j of focusedJobs)for(const t of j.terms)tried.set(t,(tried.get(t)||0)+1);
+ // Refresh progressively, and make two rounds automatically rather than asking the reader to repeat clicks.
+ if(group.length)showLessonBatch(group,lesson);
+ const tried=searchAttempts.get(lesson)||new Map();searchAttempts.set(lesson,tried);
+ for(let round=0;round<2;round++){
+  const covered=aggregate(group),missing=terms.filter(t=>!covered.has(t));
+  if(!missing.length||!searchable.length)break;
+  status('正在专门搜索尚未覆盖的 '+missing.length+' 个词（第 '+(round+1)+' 轮）…');
+  const assigned=new Set(),focusedJobs=[];
+  for(const source of searchable){
+   const next=missing.filter(t=>!assigned.has(t)).sort((a,b)=>(tried.get(source+':'+a)||0)-(tried.get(source+':'+b)||0)||(tried.get(a)||0)-(tried.get(b)||0)||b.split(' ').length-a.split(' ').length).slice(0,5);
+   if(next.length)focusedJobs.push({source,terms:next});
+   for(const t of next){assigned.add(t);tried.set(t,(tried.get(t)||0)+1);tried.set(source+':'+t,(tried.get(source+':'+t)||0)+1);}
+  }
   const rr=await Promise.allSettled(focusedJobs.map(j=>requestPassages(j.source,j.terms,'',lesson,true,true)));
   candidates.push(...rr.flatMap(r=>r.status==='fulfilled'?r.value.entries||[]:[]));
+  group=chooseLessonBatch([...local,...candidates],lesson);
+  if(group.length)showLessonBatch(group,lesson);
  }
  const chosen=chooseLessonBatch([...local,...candidates],lesson);sessionLessonPool.set(lesson,chosen);const other=saved.filter(p=>Number(p.lesson)!==lesson),userItems=other.filter(p=>p.kind==='user'),room=Math.max(0,600-chosen.length),cache=room?other.filter(p=>p.kind!=='user').slice(-room):[];saved=[...userItems,...cache,...chosen];persist();showLessonBatch(chosen,lesson);if(!chosen.length)status('Lesson '+lesson+' 暂无匹配原文，请尝试更多来源；不会用 AI 或无关内容补齐。');
  }catch(e){if(local.length)showLessonBatch(local,lesson);else status('检索暂时失败：'+String(e.message||'请稍后再试'));}finally{busy=false;$('lessonSelect').disabled=false;for(const id of ['next','nextBottom'])$(id).disabled=false;renderHits();}}
