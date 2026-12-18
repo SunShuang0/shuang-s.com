@@ -76,6 +76,7 @@ td button.link{border:0;background:none;padding:0;min-height:0;color:var(--green
 .fav .body{flex:1;min-width:0}
 .fav .t{font:16px/1.5 Georgia,serif}
 .fav .t.word{font-weight:600}
+.fav .t.passage{font-size:15px;line-height:1.6}
 .fav .ctx{font:14px/1.5 Georgia,serif;color:var(--muted);margin-top:2px}
 .bottom{display:flex;gap:8px;justify-content:center;margin-top:6px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
@@ -127,7 +128,7 @@ td button.link{border:0;background:none;padding:0;min-height:0;color:var(--green
     <div class="card">
       <div class="row" style="margin-top:0">
         <input type="search" id="favFilter" placeholder="搜索收藏" style="flex:1;min-width:140px">
-        <select id="favType"><option value="all">全部</option><option value="word">单词 / 短语</option><option value="sentence">句子</option></select>
+        <select id="favType"><option value="all">全部</option><option value="word">单词 / 短语</option><option value="sentence">句子</option><option value="passage">段落</option></select>
       </div>
       <div id="favList"></div>
     </div>
@@ -385,6 +386,7 @@ function render() {
       <div class="text" data-src="p${i}">${highlight(it)}</div>
       <div class="foot"><div class="chips">${chips}</div>
         <button class="icon" data-say="p${i}" title="朗读整段">🔊</button>
+        <button class="icon" data-star="p${i}" title="收藏这一段">${starOf("passage", it.x)}</button>
         <button data-skip="${i}" ${read ? "disabled" : ""} title="不想读这一段">跳过</button>
         <button class="primary" data-read="p${i}" ${read ? "disabled" : ""}>${read ? "✓ 已读" : "读完"}</button></div>
     </article>`;
@@ -395,6 +397,7 @@ function render() {
     return `<div class="sent ${read ? "read" : ""}" id="s${i}">
       <div class="text" data-src="s${i}">${highlight(s)}<div class="src">${esc(s.s)}${s.d ? " · " + esc(s.d) : ""} · <a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">原文</a></div></div>
       <div class="acts"><button class="icon" data-say="s${i}" title="朗读">🔊</button>
+      <button class="icon" data-star="s${i}" title="收藏这一句">${starOf("sentence", s.x)}</button>
       <button class="icon ${read ? "" : "primary"}" data-read="s${i}" ${read ? "disabled" : ""} title="读完">✓</button></div></div>`;
   }).join("")}</div>` : `<div class="card empty">${items.length ? "本课的词都已读满，或没有可用的例句了。" : "暂无例句"}</div>`;
   $("more").disabled = !items.length;
@@ -493,6 +496,20 @@ function showPop(x, y, text, sentence, ids, srcKey) {
 }
 function hidePop() { $("pop").style.display = "none"; popCtx = null; }
 
+const favKey = (type, text) => type + "|" + text.replace(/\s+/g, " ").trim().toLowerCase();
+const isFav = (type, text) => st.favs.some(f => favKey(f.type, f.text) === favKey(type, text));
+const starOf = (type, text) => isFav(type, text) ? "★" : "☆";
+function toggleStar(k, btn) {
+  const it = itemByKey(k); if (!it) return;
+  const type = k[0] === "p" ? "passage" : "sentence";
+  const i = st.favs.findIndex(f => favKey(f.type, f.text) === favKey(type, it.x));
+  if (i >= 0) { st.favs.splice(i, 1); toast("已取消收藏"); }
+  else {
+    st.favs.unshift({type, text: it.x, ctx: "", u: it.u, t: it.t, s: it.s, d: new Date().toISOString().slice(0, 10)});
+    toast("已收藏");
+  }
+  save(); renderFavs(); btn.textContent = starOf(type, it.x);
+}
 function addFav(type, text, ctx) {
   text = text.replace(/\s+/g, " ").trim();
   if (!text) return;
@@ -505,8 +522,8 @@ function renderFavs() {
   const q = $("favFilter").value.trim().toLowerCase(), ty = $("favType").value;
   const list = st.favs.map((f, i) => ({f, i})).filter(({f}) => (ty === "all" || f.type === ty) && (!q || (f.text + " " + f.ctx).toLowerCase().includes(q)));
   $("favList").innerHTML = list.length ? list.map(({f, i}) => `<div class="fav"><div class="body">
-      <div class="t ${f.type}">${esc(f.text)}</div>${f.ctx ? `<div class="ctx">${esc(f.ctx)}</div>` : ""}
-      <div class="hint">${esc(f.d)}${f.u ? ` · <a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${esc(f.t || "原文")}</a>` : ""}</div></div>
+      <div class="t ${f.type}">${esc(f.text).replace(/\n/g, "<br>")}</div>${f.ctx ? `<div class="ctx">${esc(f.ctx)}</div>` : ""}
+      <div class="hint">${esc(f.d)}${f.s ? " · " + esc(f.s) : ""}${f.u ? ` · <a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${esc(f.t || "原文")}</a>` : ""}</div></div>
       <button class="icon" data-speak="${esc(f.text)}">🔊</button>${f.ctx ? `<button class="icon" data-speak="${esc(f.ctx)}" title="朗读例句">🔊句</button>` : ""}
       <button class="icon" data-unfav="${i}" title="删除">✕</button></div>`).join("")
     : `<div class="empty">${st.favs.length ? "没有符合条件的收藏" : "还没有收藏。阅读时点单词或选中句子即可收藏。"}</div>`;
@@ -528,6 +545,7 @@ document.addEventListener("click", e => {
   if (t) {
     hidePop();
     if (t.dataset.read) markRead(t.dataset.read);
+    else if (t.dataset.star) toggleStar(t.dataset.star, t);
     else if (t.dataset.say) { const it = itemByKey(t.dataset.say); if (it) speak(it.x); }
     else if (t.dataset.speak) speak(t.dataset.speak);
     else if (t.dataset.ex) $("ex" + t.dataset.ex).classList.toggle("hidden");
