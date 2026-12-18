@@ -15,12 +15,13 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--paper);borde
 button:hover{border-color:var(--green)}
 button.primary{background:var(--green);border-color:var(--green);color:#fff}
 button:disabled{opacity:.5;cursor:default}
-select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--paper);min-height:34px;font-size:16px}
+button.icon{min-height:30px;padding:2px 9px}
+select,input[type=search]{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--paper);min-height:34px;font-size:16px}
 a{color:var(--green)}
 .shell{max-width:780px;margin:0 auto;padding:12px 14px 80px}
-header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+header.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 header.top h1{font:600 18px/1.2 Georgia,"Songti SC",serif;margin:0 auto 0 0}
-nav.tabs{display:flex;gap:4px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
 nav.tabs button{border-radius:999px;padding:4px 12px;min-height:30px;font-size:13px}
 nav.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
@@ -32,13 +33,15 @@ nav.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .stat b{color:var(--ink);font-size:15px}
 .focus{margin-top:8px;font-size:13px}
 .focus button{min-height:26px;padding:1px 8px;font-size:12px;margin-left:6px}
+h2.sec{font-size:14px;font-weight:600;line-height:1.3;color:var(--muted);margin:18px 2px 8px;display:flex;align-items:baseline;gap:8px}
+h2.sec small{font-weight:400;font-size:12px}
 article.p{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;margin-bottom:12px}
-article.p.read{opacity:.62}
+article.p.read,.sent.read{opacity:.6}
 article.p h3{font:600 16px/1.35 Georgia,serif;margin:0 0 4px}
 article.p h3 a{color:var(--ink);text-decoration:none}
 article.p h3 a:hover{text-decoration:underline}
 .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
-.text{font:17px/1.7 Georgia,"Times New Roman",serif}
+.text{font:17px/1.7 Georgia,"Times New Roman",serif;cursor:text}
 .text p{margin:0 0 .6em}
 mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}
 mark.done{background:var(--hl-done)}
@@ -47,8 +50,14 @@ mark.old{background:none;border-bottom:2px dotted var(--old);border-radius:0;pad
 .chips{display:flex;gap:4px;flex-wrap:wrap;flex:1}
 .chip{font-size:12px;background:var(--light);border-radius:99px;padding:1px 8px;white-space:nowrap}
 .chip.full{background:#eef0ea;color:var(--muted)}
-.foot .spacer{flex:1}
-.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.sentences{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+.sent{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.sent:last-child{border-bottom:0}
+.sent .text{flex:1;font-size:16.5px;line-height:1.6}
+.sent .text p{margin:0}
+.sent .src{font:12px/1.4 -apple-system,"Segoe UI",sans-serif;color:var(--muted);margin-top:2px}
+.sent .acts{display:flex;flex-direction:column;gap:6px}
+.empty{text-align:center;color:var(--muted);padding:24px 10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-size:12px;color:var(--muted);font-weight:500}
@@ -57,11 +66,23 @@ td.n{width:110px;white-space:nowrap}
 .mini i{display:block;height:100%;background:var(--green)}
 td button.link{border:0;background:none;padding:0;min-height:0;color:var(--green);text-align:left}
 .hint{font-size:12px;color:var(--muted)}
-#pop{position:fixed;z-index:10;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;max-width:280px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#pop{position:fixed;z-index:10;background:var(--ink);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;max-width:min(330px,92vw);display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#pop .w{font:600 15px/1.3 Georgia,serif;margin-bottom:6px;word-break:break-word}
+#pop .info{opacity:.85;margin-bottom:6px;font-size:12px}
+#pop .btns{display:flex;gap:5px;flex-wrap:wrap}
+#pop button,#pop a.btn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:7px;padding:4px 9px;min-height:28px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+#pop button:hover,#pop a.btn:hover{background:rgba(255,255,255,.25)}
+.fav{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.fav .body{flex:1;min-width:0}
+.fav .t{font:16px/1.5 Georgia,serif}
+.fav .t.word{font-weight:600}
+.fav .ctx{font:14px/1.5 Georgia,serif;color:var(--muted);margin-top:2px}
 .bottom{display:flex;gap:8px;justify-content:center;margin-top:6px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .hidden{display:none!important}
-@media(max-width:600px){.shell{padding:10px 10px 70px}.text{font-size:16.5px}article.p{padding:12px 12px 8px}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 14px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:11}
+#toast.on{opacity:1}
+@media(max-width:600px){.shell{padding:10px 10px 70px}.text{font-size:16.5px}article.p{padding:12px 12px 8px}.sentences{padding:2px 12px}}
 </style>
 </head>
 <body>
@@ -72,6 +93,7 @@ td button.link{border:0;background:none;padding:0;min-height:0;color:var(--green
     <nav class="tabs">
       <button data-tab="read" class="on">阅读</button>
       <button data-tab="words">词表</button>
+      <button data-tab="favs">收藏</button>
       <button data-tab="more">设置</button>
     </nav>
   </header>
@@ -86,34 +108,56 @@ td button.link{border:0;background:none;padding:0;min-height:0;color:var(--green
   </section>
 
   <section id="tab-read">
+    <h2 class="sec">段落 <small>同时含 2 个以上本课词</small></h2>
     <div id="passages"></div>
+    <h2 class="sec">例句 <small>只含 1 个本课词的文章，只取那一句</small></h2>
+    <div id="sentences"></div>
     <div class="bottom"><button class="primary" id="more">下一组</button></div>
+    <p class="hint" style="text-align:center">点任意单词可发音、收藏、查词典；选中一段文字可朗读或收藏。</p>
   </section>
 
   <section id="tab-words" class="hidden">
     <div class="card">
-      <p class="hint" style="margin-top:0">数字 = 已在多少篇<strong>不同文章</strong>里读到这个词；"可读"= 还没读的现成段落数。点词只看包含它的段落。</p>
-      <table><thead><tr><th>词</th><th>已读</th><th>可读</th></tr></thead><tbody id="wordRows"></tbody></table>
+      <p class="hint" style="margin-top:0">数字 = 已在多少篇<strong>不同文章</strong>里读到这个词；"可读" = 还没读的段落和例句数。点词只看包含它的材料。"目标"可以给单个词设成跳过或更多篇。"例句"按钮打开网上的例句网站。</p>
+      <table><thead><tr><th>词</th><th>已读</th><th>可读</th><th>目标</th></tr></thead><tbody id="wordRows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="tab-favs" class="hidden">
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <input type="search" id="favFilter" placeholder="搜索收藏" style="flex:1;min-width:140px">
+        <select id="favType"><option value="all">全部</option><option value="word">单词 / 短语</option><option value="sentence">句子</option></select>
+      </div>
+      <div id="favList"></div>
     </div>
   </section>
 
   <section id="tab-more" class="hidden">
     <div class="card">
-      <h3 style="margin-top:0">设置</h3>
+      <h3 style="margin-top:0">学习设置</h3>
       <div class="row">每个词的目标：<select id="target"></select> 篇不同文章</div>
-      <div class="row">每组显示：<select id="batchSize"></select> 段</div>
+      <div class="row">每组显示：<select id="batchSize"></select> 段，<select id="sentSize"></select> 个例句</div>
       <div class="row"><label><input type="checkbox" id="showOld"> 同时标出之前课程的词（虚线）</label></div>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">阅读记录</h3>
-      <p class="hint">记录只保存在这个浏览器里。换设备前请先导出。</p>
-      <div class="row"><button id="export">导出记录</button><button id="import">导入记录</button><input type="file" id="importFile" accept=".json" hidden><button id="reset">清空记录</button></div>
+      <h3 style="margin-top:0">发音</h3>
+      <div class="row">口音：<select id="accent"><option value="en-GB">英音</option><option value="en-US">美音</option></select>
+        语速：<select id="rate"><option value="0.7">慢</option><option value="0.85">较慢</option><option value="1">正常</option></select>
+        <button id="testVoice">试听</button></div>
+      <p class="hint">发音使用浏览器/系统自带的语音，不同设备音色不同。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">阅读记录与收藏</h3>
+      <p class="hint">记录和收藏只保存在这个浏览器里。换设备前请先导出，再在新设备上导入。</p>
+      <div class="row"><button id="export">导出</button><button id="import">导入</button><input type="file" id="importFile" accept=".json" hidden><button id="reset">清空阅读记录</button></div>
       <p class="hint" id="dataInfo"></p>
       <p class="hint">原文版权归原网站所有，这里只显示 200 词以内的节选，点标题可读全文。<br><a href="legacy.html">旧版页面</a></p>
     </div>
   </section>
 </div>
 <div id="pop"></div>
+<div id="toast"></div>
 
 <script>
 "use strict";
@@ -121,19 +165,22 @@ const KEY = "rer-v2";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad3 = n => String(n).padStart(3, "0");
+const segmenter = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("en", {granularity: "sentence"}) : null;
 
 let vocab = null, labelOf = new Map(), termLessons = new Map(), lessonTerms = new Map(), index = null;
-let lessonData = new Map();           // lesson -> items
+let lessonData = new Map();
 let st = loadState();
-let shown = [], focusTerm = null;
+let shown = [], shownSent = [], focusTerm = null;
 
 function loadState() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-  return Object.assign({lesson: 5, target: 10, batch: 5, showOld: true, reads: {}, skip: {}}, s);
+  return Object.assign({lesson: 5, target: 10, batch: 5, sentN: 10, showOld: true, accent: "en-GB", rate: 0.85,
+                        reads: {}, skip: {}, favs: [], wordTarget: {}}, s);
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { status("浏览器无法保存记录，请导出备份。"); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { status("浏览器无法保存，请导出备份。"); } }
 function status(t) { $("status").textContent = t || ""; }
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600); }
 
 // ---- counts: in how many different articles each word (by label) has been read
 let counts = new Map();
@@ -142,11 +189,35 @@ function recount() {
   for (const r of Object.values(st.reads)) for (const l of new Set(r.k)) counts.set(l, (counts.get(l) || 0) + 1);
 }
 const cnt = label => counts.get(label) || 0;
+// per-word goal: 0 = skipped, otherwise number of different articles
+const tgt = label => st.wordTarget[label] ?? st.target;
+const active = L => (lessonTerms.get(L) || []).filter(id => tgt(labelOf.get(id)) > 0);
+const full = label => cnt(label) >= tgt(label);
+const plain = label => label.replace(/\s*\([^)]*\)/g, "").replace(/(\S+)\/\S+/g, "$1").replace(/[!?]/g, "").trim();
+function exampleLinks(label) {
+  const q = plain(label), e = encodeURIComponent(q), one = !/\s/.test(q);
+  return [["Google 新闻", `https://www.google.com/search?tbm=nws&q=%22${e}%22`],
+          one ? ["Vocabulary.com", `https://www.vocabulary.com/dictionary/${e}`] : null,
+          ["剑桥词典", `https://dictionary.cambridge.org/search/direct/?datasetsearch=english&q=${e}`],
+          ["Reverso 双语例句", `https://context.reverso.net/translation/english-chinese/${encodeURIComponent(q.replace(/\s+/g, "+"))}`],
+          ["Ludwig", `https://ludwig.guru/s/${e}`],
+          ["YouGlish", `https://youglish.com/pronounce/${e}/english`]].filter(Boolean)
+    .map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(" · ");
+}
 
 async function getJSON(url) {
   const r = await fetch(url, {cache: "no-cache"});
   if (!r.ok) throw new Error(r.status);
   return r.json();
+}
+
+// Offsets from Python count code points; JS strings count UTF-16 units.
+function toUtf16(it) {
+  if (/^[\u0000-\uD7FF\uE000-\uFFFF]*$/.test(it.x)) return it;
+  const map = [0]; let u = 0;
+  for (const ch of it.x) { u += ch.length; map.push(u); }
+  it.m = it.m.map(([a, b, id]) => [map[a] ?? u, map[b] ?? u, id]);
+  return it;
 }
 
 async function init() {
@@ -157,10 +228,13 @@ async function init() {
   for (const t of vocab.terms) { labelOf.set(t.id, t.label); termLessons.set(t.id, t.lessons); }
   for (const [L, ids] of Object.entries(vocab.lessons)) lessonTerms.set(+L, ids.filter(i => vocab.terms[i].kind === "term"));
   for (const n of [3,5,8,10,12,15,20]) $("target").add(new Option(n, n));
-  for (const n of [3,5,8,10]) $("batchSize").add(new Option(n, n));
-  $("target").value = st.target; $("batchSize").value = st.batch; $("showOld").checked = st.showOld;
+  for (const n of [0,3,5,8,10]) $("batchSize").add(new Option(n, n));
+  for (const n of [0,5,10,15,20]) $("sentSize").add(new Option(n, n));
+  $("target").value = st.target; $("batchSize").value = st.batch; $("sentSize").value = st.sentN;
+  $("showOld").checked = st.showOld; $("accent").value = st.accent; $("rate").value = String(st.rate);
   recount();
   fillLessonSelect();
+  renderFavs();
   await openLesson(st.lesson);
 }
 
@@ -168,7 +242,7 @@ function fillLessonSelect() {
   const sel = $("lesson"), cur = st.lesson;
   sel.innerHTML = "";
   for (const L of [...lessonTerms.keys()].sort((a, b) => a - b)) {
-    const ids = lessonTerms.get(L), done = ids.filter(i => cnt(labelOf.get(i)) >= st.target).length;
+    const ids = active(L), done = ids.filter(i => full(labelOf.get(i))).length;
     const has = index.lessons && index.lessons[L];
     sel.add(new Option(`Lesson ${L}  ${done}/${ids.length}${has ? "" : " · 待生成"}`, L));
   }
@@ -180,97 +254,149 @@ async function openLesson(L) {
   $("lesson").value = L;
   if (!lessonData.has(L)) {
     status("正在载入…");
-    try { lessonData.set(L, (await getJSON(`data/lessons/${pad3(L)}.json`)).items || []); }
+    try { lessonData.set(L, ((await getJSON(`data/lessons/${pad3(L)}.json`)).items || []).map(toUtf16)); }
     catch (e) { lessonData.set(L, []); }
   }
   nextBatch();
 }
 
-// ---- choose passages: as many of this lesson's unfinished words as possible
-function itemTerms(it) { return [...new Set(it.m.map(m => m[2]))]; }
+// ---- sentences
+function sentenceRanges(text) {
+  if (segmenter) return [...segmenter.segment(text)].map(s => [s.index, s.index + s.segment.length]);
+  const out = []; const re = /[^.!?\n]+(?:[.!?]+["'”’)]*|$)/g; let m;
+  while ((m = re.exec(text))) out.push([m.index, m.index + m[0].length]);
+  return out;
+}
+// For a one-word item: the sentence holding that word, as a smaller item.
+function sentenceItem(it, id) {
+  if (it._sent && it._sent.id === id) return it._sent;
+  const sp = it.m.find(m => m[2] === id); if (!sp) return null;
+  const r = sentenceRanges(it.x).find(([a, b]) => sp[0] >= a && sp[0] < b) || [0, it.x.length];
+  let [a, b] = r;
+  while (a < b && /\s/.test(it.x[a])) a++;
+  while (b > a && /\s/.test(it.x[b - 1])) b--;
+  const x = it.x.slice(a, b);
+  const m = it.m.filter(s => s[0] >= a && s[1] <= b).map(s => [s[0] - a, s[1] - a, s[2]]);
+  it._sent = {id, h: it.h, u: it.u, t: it.t, s: it.s, d: it.d, x, m, w: x.split(/\s+/).length};
+  return it._sent;
+}
+
+// ---- choose what to read
+const itemTerms = it => [...new Set(it.m.map(m => m[2]))];
 function nextBatch() {
-  const L = st.lesson, items = lessonData.get(L) || [], target = st.target;
-  const mine = new Set(lessonTerms.get(L));
-  const sim = new Map();                                       // simulated counts inside this batch
+  const L = st.lesson, items = lessonData.get(L) || [];
+  const mine = new Set(active(L));
+  const own = it => itemTerms(it).filter(id => mine.has(id));
+  const sim = new Map();
   const c = l => (counts.get(l) || 0) + (sim.get(l) || 0);
-  const readOrSkip = it => st.reads[it.h] || st.skip[it.h];
-  let pool = items.filter(it => !readOrSkip(it));
+  const bump = ids => ids.forEach(id => { const l = labelOf.get(id); sim.set(l, (sim.get(l) || 0) + 1); });
+  let pool = items.filter(it => !st.reads[it.h] && !st.skip[it.h]);
   if (focusTerm != null) pool = pool.filter(it => itemTerms(it).includes(focusTerm));
+  let multi = pool.filter(it => own(it).length >= 2);
+  const single = pool.filter(it => own(it).length === 1);
+
+  // passages: greedy, most unfinished lesson words first
   const out = [], sources = new Map();
-  while (out.length < st.batch && pool.length) {
+  while (out.length < st.batch && multi.length) {
     let best = -1, bestScore = 0;
-    pool.forEach((it, i) => {
-      let s = 0, own = 0;
+    multi.forEach((it, i) => {
+      let s = 0, n = 0;
       for (const id of itemTerms(it)) {
         const l = labelOf.get(id);
-        if (mine.has(id)) { if (c(l) < target) { s += 1; own++; } }
-        else if (st.showOld && Math.min(...termLessons.get(id)) < L && c(l) < target) s += 0.2;
+        if (mine.has(id)) { if (c(l) < tgt(l)) { s += 1 + Math.min(1, (tgt(l) - c(l)) / 30); n++; } }
+        else if (st.showOld && Math.min(...termLessons.get(id)) < L && tgt(l) > 0 && c(l) < tgt(l)) s += 0.2;
       }
-      if (!own && focusTerm == null) return;
-      if (focusTerm != null && c(labelOf.get(focusTerm)) >= target) s += 0.01;
-      s -= 0.25 * (sources.get(it.s) || 0);               // vary the sources
-      s += Math.min(it.w, 200) / 100000;                   // tie-break: longer context
+      if (!n && focusTerm == null) return;
+      if (focusTerm != null) s += 0.01;
+      s -= 0.25 * (sources.get(it.s) || 0);
+      s += Math.min(it.w, 200) / 100000;
       if (s > bestScore) { bestScore = s; best = i; }
     });
     if (best < 0) break;
-    const it = pool.splice(best, 1)[0];
-    out.push(it);
-    sources.set(it.s, (sources.get(it.s) || 0) + 1);
-    for (const id of itemTerms(it)) sim.set(labelOf.get(id), (sim.get(labelOf.get(id)) || 0) + 1);
+    const it = multi.splice(best, 1)[0];
+    out.push(it); sources.set(it.s, (sources.get(it.s) || 0) + 1); bump(itemTerms(it));
   }
   shown = out;
+
+  // sentences: one per unfinished word, round-robin, words with fewest reads first
+  const byWord = new Map();
+  for (const it of single) { const id = own(it)[0]; if (!byWord.has(id)) byWord.set(id, []); byWord.get(id).push(it); }
+  for (const [id, arr] of byWord) arr.sort((a, b) => Math.abs((sentenceItem(a, id)?.w ?? 99) - 25) - Math.abs((sentenceItem(b, id)?.w ?? 99) - 25));
+  const sents = [];
+  let round = 0;
+  while (sents.length < st.sentN) {
+    const words = [...byWord.keys()].filter(id => byWord.get(id).length && (focusTerm != null || c(labelOf.get(id)) < tgt(labelOf.get(id))))
+      .sort((a, b) => c(labelOf.get(a)) / tgt(labelOf.get(a)) - c(labelOf.get(b)) / tgt(labelOf.get(b)));
+    if (!words.length || round++ > 50) break;
+    for (const id of words) {
+      if (sents.length >= st.sentN) break;
+      const it = byWord.get(id).shift();
+      const si = sentenceItem(it, id);
+      if (si) { sents.push(si); bump([id]); }
+    }
+  }
+  shownSent = sents;
   render();
 }
 
 // ---- rendering
-function cps(s) { return Array.from(s); }                    // Python offsets are code points
 function highlight(it) {
-  const L = st.lesson, mine = new Set(lessonTerms.get(L)), chars = cps(it.x);
-  const isOld = id => !mine.has(id) && Math.min(...termLessons.get(id)) < L;
+  const L = st.lesson, mine = new Set(active(L));
+  const isOld = id => !mine.has(id) && Math.min(...termLessons.get(id)) < L && tgt(labelOf.get(id)) > 0;
   const spans = it.m.filter(m => mine.has(m[2]) || (st.showOld && isOld(m[2])));
-  // pick non-overlapping spans: this lesson first, longest first
   spans.sort((a, b) => (mine.has(b[2]) - mine.has(a[2])) || ((b[1] - b[0]) - (a[1] - a[0])));
   const taken = [];
   for (const s of spans) if (!taken.some(t => s[0] < t[1] && t[0] < s[1])) taken.push(s);
   taken.sort((a, b) => a[0] - b[0]);
   let html = "", pos = 0;
   for (const [a, b, id] of taken) {
-    html += esc(chars.slice(pos, a).join(""));
+    html += esc(it.x.slice(pos, a));
     const inner = it.m.filter(m => m[0] >= a && m[1] <= b && (mine.has(m[2]) || isOld(m[2]))).map(m => m[2]);
     const ids = [...new Set([id, ...inner])];
-    const cls = mine.has(id) ? (cnt(labelOf.get(id)) >= st.target ? "done" : "") : "old";
-    html += `<mark class="${cls}" data-ids="${ids.join(",")}">${esc(chars.slice(a, b).join(""))}</mark>`;
+    const cls = mine.has(id) ? (full(labelOf.get(id)) ? "done" : "") : "old";
+    html += `<mark class="${cls}" data-ids="${ids.join(",")}">${esc(it.x.slice(a, b))}</mark>`;
     pos = b;
   }
-  html += esc(chars.slice(pos).join(""));
+  html += esc(it.x.slice(pos));
   return html.split("\n").map(p => `<p>${p}</p>`).join("");
 }
 
 function render() {
-  const L = st.lesson, items = lessonData.get(L) || [], ids = lessonTerms.get(L);
-  const done = ids.filter(i => cnt(labelOf.get(i)) >= st.target).length;
-  $("sDone").textContent = done; $("sTotal").textContent = ids.length; $("sTarget").textContent = st.target;
-  $("sBar").style.width = (ids.length ? 100 * ids.reduce((s, i) => s + Math.min(cnt(labelOf.get(i)), st.target), 0) / (ids.length * st.target) : 0) + "%";
+  const L = st.lesson, items = lessonData.get(L) || [], ids = active(L), mine = new Set(ids);
+  const done = ids.filter(i => full(labelOf.get(i))).length;
+  const skipped = lessonTerms.get(L).length - ids.length;
+  $("sDone").textContent = done; $("sTotal").textContent = ids.length + (skipped ? `（另有 ${skipped} 个已跳过）` : "");
+  $("sTarget").textContent = st.target;
+  const need = ids.reduce((s, i) => s + tgt(labelOf.get(i)), 0);
+  $("sBar").style.width = (need ? 100 * ids.reduce((s, i) => s + Math.min(cnt(labelOf.get(i)), tgt(labelOf.get(i))), 0) / need : 0) + "%";
   const fl = $("focusLine");
-  if (focusTerm != null) { fl.classList.remove("hidden"); fl.innerHTML = `只看含 <b>${esc(labelOf.get(focusTerm))}</b> 的段落 <button id="clearFocus">显示全部</button>`; }
+  if (focusTerm != null) { fl.classList.remove("hidden"); fl.innerHTML = `只看含 <b>${esc(labelOf.get(focusTerm))}</b> 的材料 <button id="clearFocus">显示全部</button>`; }
   else fl.classList.add("hidden");
   const unread = items.filter(it => !st.reads[it.h] && !st.skip[it.h]).length;
   if (!items.length) status(index.lessons && index.lessons[L] ? "这一课暂时没有找到材料。" : "这一课的材料还没有生成。自动抓取每天运行，按课程顺序进行。");
-  else status(`本课共 ${items.length} 段材料，未读 ${unread} 段。`);
-  const mine = new Set(ids);
+  else status(`本课共 ${items.length} 条材料，未读 ${unread} 条。`);
+
   $("passages").innerHTML = shown.length ? shown.map((it, i) => {
-    const own = itemTerms(it).filter(id => mine.has(id));
-    const chips = own.map(id => { const l = labelOf.get(id), n = cnt(l); return `<span class="chip ${n >= st.target ? "full" : ""}">${esc(l)} ${n}/${st.target}</span>`; }).join("");
+    const chips = itemTerms(it).filter(id => mine.has(id)).map(id => { const l = labelOf.get(id), n = cnt(l); return `<span class="chip ${n >= tgt(l) ? "full" : ""}">${esc(l)} ${n}/${tgt(l)}</span>`; }).join("");
     const read = !!st.reads[it.h];
     return `<article class="p ${read ? "read" : ""}" id="p${i}">
       <h3><a href="${esc(it.u)}" target="_blank" rel="noopener noreferrer">${esc(it.t || it.s)}</a></h3>
       <div class="meta">${esc(it.s)}${it.d ? " · " + esc(it.d) : ""} · ${it.w} 词 · 节选</div>
-      <div class="text">${highlight(it)}</div>
+      <div class="text" data-src="p${i}">${highlight(it)}</div>
       <div class="foot"><div class="chips">${chips}</div>
+        <button class="icon" data-say="p${i}" title="朗读整段">🔊</button>
         <button data-skip="${i}" ${read ? "disabled" : ""} title="不想读这一段">跳过</button>
-        <button class="primary" data-read="${i}" ${read ? "disabled" : ""}>${read ? "✓ 已读" : "读完"}</button></div>
+        <button class="primary" data-read="p${i}" ${read ? "disabled" : ""}>${read ? "✓ 已读" : "读完"}</button></div>
     </article>`;
-  }).join("") : `<div class="card empty">${items.length ? (focusTerm != null ? "这个词没有更多未读段落了。" : "本课的词都已读满，或现有材料已读完。可在「词表」查看还差哪些词。") : "暂无材料"}</div>`;
+  }).join("") : `<div class="card empty">${!items.length ? "暂无材料" : focusTerm != null ? "没有含这个词的多词段落了，看下面的例句。" : "没有新的多词段落了，看下面的例句。"}</div>`;
+
+  $("sentences").innerHTML = shownSent.length ? `<div class="sentences">${shownSent.map((s, i) => {
+    const read = !!st.reads[s.h];
+    return `<div class="sent ${read ? "read" : ""}" id="s${i}">
+      <div class="text" data-src="s${i}">${highlight(s)}<div class="src">${esc(s.s)}${s.d ? " · " + esc(s.d) : ""} · <a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">原文</a></div></div>
+      <div class="acts"><button class="icon" data-say="s${i}" title="朗读">🔊</button>
+      <button class="icon ${read ? "" : "primary"}" data-read="s${i}" ${read ? "disabled" : ""} title="读完">✓</button></div></div>`;
+  }).join("")}</div>` : `<div class="card empty">${items.length ? "本课的词都已读满，或没有可用的例句了。" : "暂无例句"}</div>`;
   $("more").disabled = !items.length;
   renderWords();
 }
@@ -279,61 +405,191 @@ function renderWords() {
   const L = st.lesson, items = lessonData.get(L) || [];
   const avail = new Map();
   for (const it of items) if (!st.reads[it.h] && !st.skip[it.h]) for (const id of itemTerms(it)) avail.set(id, (avail.get(id) || 0) + 1);
-  const rows = lessonTerms.get(L).map(id => ({id, l: labelOf.get(id), n: cnt(labelOf.get(id)), a: avail.get(id) || 0}))
-    .sort((a, b) => a.n - b.n || a.l.localeCompare(b.l));
+  const rows = lessonTerms.get(L).map(id => { const l = labelOf.get(id); return {id, l, n: cnt(l), a: avail.get(id) || 0, t: tgt(l)}; })
+    .sort((a, b) => (a.t === 0) - (b.t === 0) || a.n / (a.t || 1) - b.n / (b.t || 1) || a.l.localeCompare(b.l));
   const aff = (vocab.lessons[L] || []).filter(i => vocab.terms[i].kind === "affix").map(i => vocab.terms[i].label);
+  const opts = r => [["", `默认 ${st.target}`], ["0", "跳过"], ...[3, 5, 10, 15, 20, 30, 50].map(n => [String(n), n + " 篇"])]
+    .map(([v, n]) => `<option value="${v}" ${(st.wordTarget[r.l] === undefined ? "" : String(st.wordTarget[r.l])) === v ? "selected" : ""}>${n}</option>`).join("");
   $("wordRows").innerHTML = rows.map(r => {
-    const pct = Math.min(100, 100 * r.n / st.target);
-    const none = !r.a && r.n < st.target ? ` <span class="hint">· 暂无可读材料 <a href="https://youglish.com/pronounce/${encodeURIComponent(r.l.replace(/\s*\([^)]*\)/g, ""))}/english" target="_blank" rel="noopener">YouGlish</a></span>` : "";
-    return `<tr><td><button class="link" data-focus="${r.id}">${esc(r.l)}</button>${none}</td>
-      <td class="n"><span class="mini"><i style="width:${pct}%"></i></span>${r.n}</td><td class="n">${r.a}</td></tr>`;
-  }).join("") + (aff.length ? `<tr><td colspan="3" class="hint">构词成分不检索：${aff.map(esc).join("、")}</td></tr>` : "");
+    const pct = r.t ? Math.min(100, 100 * r.n / r.t) : 0;
+    const none = r.t && !r.a && r.n < r.t ? ` <span class="hint">· 暂无可读材料</span>` : "";
+    return `<tr style="${r.t ? "" : "opacity:.5"}"><td><button class="link" data-focus="${r.id}">${esc(r.l)}</button>
+        <button class="icon" data-speak="${esc(plain(r.l))}" title="发音" style="min-height:24px;padding:0 6px">🔊</button>
+        <button class="icon" data-ex="${r.id}" title="网上更多例句" style="min-height:24px;padding:0 6px;font-size:12px">例句</button>${none}
+        <div class="hint hidden" id="ex${r.id}">${exampleLinks(r.l)}</div></td>
+      <td class="n"><span class="mini"><i style="width:${pct}%"></i></span>${r.n}${r.t ? "/" + r.t : ""}</td><td class="n">${r.a}</td>
+      <td><select data-wt="${esc(r.l)}" style="min-height:28px;font-size:13px;padding:2px 4px">${opts(r)}</select></td></tr>`;
+  }).join("") + (aff.length ? `<tr><td colspan="4" class="hint">构词成分不检索：${aff.map(esc).join("、")}</td></tr>` : "");
 }
 
-function markRead(i) {
-  const it = shown[i];
+function itemByKey(k) { return k[0] === "p" ? shown[+k.slice(1)] : shownSent[+k.slice(1)]; }
+function markRead(k) {
+  const it = itemByKey(k);
   if (!it || st.reads[it.h]) return;
   st.reads[it.h] = {d: new Date().toISOString().slice(0, 10), L: st.lesson, k: itemTerms(it).map(id => labelOf.get(id)), t: it.t, u: it.u};
   save(); recount();
-  const el = $("p" + i); if (el) el.classList.add("read");
   render(); fillLessonSelect();
-  const next = shown.findIndex(x => !st.reads[x.h]);
-  if (next >= 0 && next > i) $("p" + next)?.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+// ---- speech
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice() {
+  const want = st.accent, en = voices.filter(v => /^en[-_]/i.test(v.lang));
+  const good = v => /natural|neural|google|premium|enhanced|siri|daniel|samantha|serena|libby|sonia|aria|jenny/i.test(v.name);
+  const same = en.filter(v => v.lang.replace("_", "-").toLowerCase() === want.toLowerCase());
+  return same.find(good) || same[0] || en.find(good) || en[0] || null;
+}
+function speak(text) {
+  if (!window.speechSynthesis) { toast("这个浏览器不支持发音"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\s+/g, " ").trim());
+  const v = pickVoice(); if (v) u.voice = v;
+  u.lang = v ? v.lang : st.accent; u.rate = +st.rate;
+  speechSynthesis.speak(u);
+}
+
+// ---- click a word / select text -> toolbar
+let popCtx = null;
+function wordAt(x, y) {
+  let node, off;
+  if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (p) { node = p.offsetNode; off = p.offset; } }
+  else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (r) { node = r.startContainer; off = r.startOffset; } }
+  if (!node || node.nodeType !== 3) return null;
+  const t = node.data; let a = off, b = off;
+  const W = /[A-Za-z0-9'’\-]/;
+  while (a > 0 && W.test(t[a - 1])) a--;
+  while (b < t.length && W.test(t[b])) b++;
+  if (a === b) return null;
+  const w = t.slice(a, b).replace(/^['’\-]+|['’\-]+$/g, "");
+  return w ? {node, off: a, word: w} : null;
+}
+function sentenceAround(node, off) {
+  const p = node.parentElement && node.parentElement.closest("p");
+  if (!p) return "";
+  const r = document.createRange(); r.setStart(p, 0); r.setEnd(node, off);
+  const pos = r.toString().length, text = p.textContent;
+  const s = sentenceRanges(text).find(([a, b]) => pos >= a && pos < b);
+  return (s ? text.slice(s[0], s[1]) : text).trim();
+}
+function showPop(x, y, text, sentence, ids, srcKey) {
+  const pop = $("pop");
+  popCtx = {text, sentence, srcKey};
+  const info = ids ? ids.map(id => `${esc(labelOf.get(id))} · Lesson ${termLessons.get(id).join(", ")} · 已读 ${cnt(labelOf.get(id))}/${tgt(labelOf.get(id))}`).join("<br>") : "";
+  const isWord = text.split(/\s+/).length <= 6;
+  const dict = "https://dictionary.cambridge.org/search/direct/?datasetsearch=english-chinese-simplified&q=" + encodeURIComponent(text);
+  pop.innerHTML = `<div class="w">${esc(text.length > 120 ? text.slice(0, 120) + "…" : text)}</div>${info ? `<div class="info">${info}</div>` : ""}
+    <div class="btns"><button data-pop="say">🔊 ${isWord ? "发音" : "朗读"}</button>
+    ${sentence && sentence !== text ? `<button data-pop="saysent">🔊 整句</button>` : ""}
+    <button data-pop="fav">☆ 收藏${isWord ? "" : "句子"}</button>
+    ${sentence && sentence !== text ? `<button data-pop="favsent">☆ 收藏整句</button>` : ""}
+    ${isWord ? `<a class="btn" href="${dict}" target="_blank" rel="noopener">词典</a>
+    <a class="btn" href="https://www.google.com/search?tbm=nws&q=%22${encodeURIComponent(plain(ids ? labelOf.get(ids[0]) : text))}%22" target="_blank" rel="noopener">网上例句</a>` : ""}</div>`;
+  pop.style.display = "block";
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x - 20)) + "px";
+  pop.style.top = (y + 18 + h > window.innerHeight ? y - h - 14 : y + 18) + "px";
+}
+function hidePop() { $("pop").style.display = "none"; popCtx = null; }
+
+function addFav(type, text, ctx) {
+  text = text.replace(/\s+/g, " ").trim();
+  if (!text) return;
+  if (st.favs.some(f => f.type === type && f.text.toLowerCase() === text.toLowerCase())) { toast("已经收藏过了"); return; }
+  const src = popCtx && popCtx.srcKey ? itemByKey(popCtx.srcKey) : null;
+  st.favs.unshift({type, text, ctx: ctx && ctx !== text ? ctx : "", u: src ? src.u : "", t: src ? src.t : "", d: new Date().toISOString().slice(0, 10)});
+  save(); renderFavs(); toast("已收藏");
+}
+function renderFavs() {
+  const q = $("favFilter").value.trim().toLowerCase(), ty = $("favType").value;
+  const list = st.favs.map((f, i) => ({f, i})).filter(({f}) => (ty === "all" || f.type === ty) && (!q || (f.text + " " + f.ctx).toLowerCase().includes(q)));
+  $("favList").innerHTML = list.length ? list.map(({f, i}) => `<div class="fav"><div class="body">
+      <div class="t ${f.type}">${esc(f.text)}</div>${f.ctx ? `<div class="ctx">${esc(f.ctx)}</div>` : ""}
+      <div class="hint">${esc(f.d)}${f.u ? ` · <a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${esc(f.t || "原文")}</a>` : ""}</div></div>
+      <button class="icon" data-speak="${esc(f.text)}">🔊</button>${f.ctx ? `<button class="icon" data-speak="${esc(f.ctx)}" title="朗读例句">🔊句</button>` : ""}
+      <button class="icon" data-unfav="${i}" title="删除">✕</button></div>`).join("")
+    : `<div class="empty">${st.favs.length ? "没有符合条件的收藏" : "还没有收藏。阅读时点单词或选中句子即可收藏。"}</div>`;
 }
 
 // ---- events
 document.addEventListener("click", e => {
-  const t = e.target.closest("button,mark");
-  const pop = $("pop");
-  if (!t || t.tagName !== "MARK") pop.style.display = "none";
-  if (!t) return;
-  if (t.dataset.read) markRead(+t.dataset.read);
-  else if (t.dataset.skip) { st.skip[shown[+t.dataset.skip].h] = 1; save(); shown.splice(+t.dataset.skip, 1); render(); }
-  else if (t.dataset.tab) {
-    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b === t));
-    for (const n of ["read", "words", "more"]) $("tab-" + n).classList.toggle("hidden", n !== t.dataset.tab);
+  const pb = e.target.closest("#pop button");
+  if (pb && popCtx) {
+    const a = pb.dataset.pop, isWord = popCtx.text.split(/\s+/).length <= 6;
+    if (a === "say") speak(popCtx.text);
+    if (a === "saysent") speak(popCtx.sentence);
+    if (a === "fav") addFav(isWord ? "word" : "sentence", popCtx.text, popCtx.sentence);
+    if (a === "favsent") addFav("sentence", popCtx.sentence, "");
+    return;
   }
-  else if (t.dataset.focus) { focusTerm = +t.dataset.focus; nextBatch(); document.querySelector('[data-tab="read"]').click(); window.scrollTo(0, 0); }
-  else if (t.id === "clearFocus") { focusTerm = null; nextBatch(); }
-  else if (t.tagName === "MARK") {
-    const lines = t.dataset.ids.split(",").map(Number).map(id => `${esc(labelOf.get(id))} · Lesson ${termLessons.get(id).join(", ")} · 已读 ${cnt(labelOf.get(id))}/${st.target}`);
-    pop.innerHTML = lines.join("<br>");
-    const r = t.getBoundingClientRect();
-    pop.style.display = "block";
-    pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, r.left)) + "px";
-    pop.style.top = (r.bottom + 6 + pop.offsetHeight > window.innerHeight ? r.top - pop.offsetHeight - 6 : r.bottom + 6) + "px";
+  if (e.target.closest("#pop")) return;
+  const t = e.target.closest("button");
+  if (t) {
+    hidePop();
+    if (t.dataset.read) markRead(t.dataset.read);
+    else if (t.dataset.say) { const it = itemByKey(t.dataset.say); if (it) speak(it.x); }
+    else if (t.dataset.speak) speak(t.dataset.speak);
+    else if (t.dataset.ex) $("ex" + t.dataset.ex).classList.toggle("hidden");
+    else if (t.dataset.unfav) { st.favs.splice(+t.dataset.unfav, 1); save(); renderFavs(); }
+    else if (t.dataset.skip) { st.skip[shown[+t.dataset.skip].h] = 1; save(); shown.splice(+t.dataset.skip, 1); render(); }
+    else if (t.dataset.tab) {
+      document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b === t));
+      for (const n of ["read", "words", "favs", "more"]) $("tab-" + n).classList.toggle("hidden", n !== t.dataset.tab);
+      $("summary").classList.toggle("hidden", t.dataset.tab === "favs" || t.dataset.tab === "more");
+      if (t.dataset.tab === "favs") renderFavs();
+    }
+    else if (t.dataset.focus) { focusTerm = +t.dataset.focus; nextBatch(); document.querySelector('[data-tab="read"]').click(); window.scrollTo(0, 0); }
+    else if (t.id === "clearFocus") { focusTerm = null; nextBatch(); }
+    return;
   }
+  const textEl = e.target.closest(".text");
+  if (!textEl || e.target.closest("a")) { hidePop(); return; }
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.toString().trim()) return;   // handled on selection end
+  const w = wordAt(e.clientX, e.clientY);
+  if (!w) { hidePop(); return; }
+  const mark = e.target.closest("mark");
+  const ids = mark ? mark.dataset.ids.split(",").map(Number) : null;
+  const text = mark ? mark.textContent : w.word;
+  showPop(e.clientX, e.clientY, text, sentenceAround(w.node, w.off), ids, textEl.dataset.src);
 });
-window.addEventListener("scroll", () => { $("pop").style.display = "none"; }, {passive: true});
+function onSelectEnd(e) {
+  setTimeout(() => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    const text = sel.toString().replace(/\s+/g, " ").trim();
+    const textEl = sel.anchorNode && sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest(".text");
+    if (!text || !textEl) return;
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    showPop(r.left + 20, r.bottom - 4, text, sentenceAround(sel.anchorNode, sel.anchorOffset), null, textEl.dataset.src);
+  }, 10);
+}
+document.addEventListener("mouseup", onSelectEnd);
+document.addEventListener("touchend", onSelectEnd);
+window.addEventListener("scroll", () => { if (!(window.getSelection() && !window.getSelection().isCollapsed)) hidePop(); }, {passive: true});
+
 $("more").onclick = () => { nextBatch(); window.scrollTo({top: 0, behavior: "smooth"}); };
 $("lesson").onchange = e => openLesson(+e.target.value);
 $("target").onchange = e => { st.target = +e.target.value; save(); fillLessonSelect(); nextBatch(); };
 $("batchSize").onchange = e => { st.batch = +e.target.value; save(); nextBatch(); };
+$("sentSize").onchange = e => { st.sentN = +e.target.value; save(); nextBatch(); };
+document.addEventListener("change", e => {
+  const w = e.target.dataset && e.target.dataset.wt;
+  if (w === undefined) return;
+  if (e.target.value === "") delete st.wordTarget[w]; else st.wordTarget[w] = +e.target.value;
+  save(); fillLessonSelect(); nextBatch();
+});
 $("showOld").onchange = e => { st.showOld = e.target.checked; save(); render(); };
+$("accent").onchange = e => { st.accent = e.target.value; save(); };
+$("rate").onchange = e => { st.rate = +e.target.value; save(); };
+$("testVoice").onclick = () => speak("Freelance work can be rewarding, but it is rarely monotonous.");
+$("favFilter").oninput = renderFavs;
+$("favType").onchange = renderFavs;
 $("export").onclick = () => {
-  const blob = new Blob([JSON.stringify({app: "real-english-reader", v: 2, reads: st.reads, skip: st.skip}, null, 1)], {type: "application/json"});
+  const blob = new Blob([JSON.stringify({app: "real-english-reader", v: 2, reads: st.reads, skip: st.skip, favs: st.favs, wordTarget: st.wordTarget}, null, 1)], {type: "application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-  a.download = "reader-progress-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+  a.download = "reader-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
 };
 $("import").onclick = () => $("importFile").click();
 $("importFile").onchange = async e => {
@@ -341,11 +597,13 @@ $("importFile").onchange = async e => {
   try {
     const d = JSON.parse(await f.text());
     if (!d.reads) throw 0;
-    Object.assign(st.reads, d.reads); Object.assign(st.skip, d.skip || {});
-    save(); recount(); fillLessonSelect(); nextBatch(); status("已导入 " + Object.keys(d.reads).length + " 条记录。");
-  } catch (err) { status("文件格式不对。"); }
+    Object.assign(st.reads, d.reads); Object.assign(st.skip, d.skip || {}); Object.assign(st.wordTarget, d.wordTarget || {});
+    for (const fv of d.favs || []) if (!st.favs.some(x => x.type === fv.type && x.text === fv.text)) st.favs.push(fv);
+    save(); recount(); fillLessonSelect(); renderFavs(); nextBatch();
+    toast("已导入 " + Object.keys(d.reads).length + " 条阅读记录、" + (d.favs || []).length + " 条收藏");
+  } catch (err) { toast("文件格式不对"); }
 };
-$("reset").onclick = () => { if (confirm("确定清空全部阅读记录？")) { st.reads = {}; st.skip = {}; save(); recount(); fillLessonSelect(); nextBatch(); } };
+$("reset").onclick = () => { if (confirm("确定清空全部阅读记录？（收藏会保留）")) { st.reads = {}; st.skip = {}; save(); recount(); fillLessonSelect(); nextBatch(); } };
 init();
 </script>
 </body>
