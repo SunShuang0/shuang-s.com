@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-30T11:02:30+00:00",
+ "updated": "2026-12-31T11:02:37+00:00",
  "lessons": {
   "1": {
-   "items": 1060,
+   "items": 1083,
    "terms": 43,
    "covered10": 38,
    "covered1": 40,
-   "searched": false
+   "searched": true
   },
   "2": {
-   "items": 1027,
+   "items": 1040,
    "terms": 37,
    "covered10": 36,
    "covered1": 37,
-   "searched": false
+   "searched": true
   },
   "3": {
-   "items": 1195,
+   "items": 1197,
    "terms": 34,
    "covered10": 34,
    "covered1": 34,
-   "searched": false
+   "searched": true
   },
   "4": {
    "items": 956,
@@ -261,7 +261,7 @@
    "searched": true
   },
   "38": {
-   "items": 989,
+   "items": 990,
    "terms": 32,
    "covered10": 31,
    "covered1": 32,
@@ -275,7 +275,7 @@
    "searched": true
   },
   "40": {
-   "items": 1124,
+   "items": 1125,
    "terms": 40,
    "covered10": 40,
    "covered1": 40,
@@ -317,7 +317,7 @@
    "searched": true
   },
   "46": {
-   "items": 690,
+   "items": 691,
    "terms": 35,
    "covered10": 28,
    "covered1": 34,
@@ -366,7 +366,7 @@
    "searched": true
   },
   "53": {
-   "items": 988,
+   "items": 989,
    "terms": 37,
    "covered10": 37,
    "covered1": 37,
@@ -597,7 +597,7 @@
    "searched": true
   },
   "86": {
-   "items": 1505,
+   "items": 1506,
    "terms": 43,
    "covered10": 43,
    "covered1": 43,
@@ -639,7 +639,7 @@
    "searched": true
   },
   "92": {
-   "items": 1259,
+   "items": 1260,
    "terms": 39,
    "covered10": 36,
    "covered1": 39,
