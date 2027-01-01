@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:02:37+00:00",
+ "updated": "2027-01-01T11:58:03+00:00",
  "lessons": {
   "1": {
    "items": 1083,
@@ -44,14 +44,14 @@
    "searched": true
   },
   "7": {
-   "items": 1287,
+   "items": 1288,
    "terms": 40,
    "covered10": 40,
    "covered1": 40,
    "searched": true
   },
   "8": {
-   "items": 1952,
+   "items": 1953,
    "terms": 56,
    "covered10": 55,
    "covered1": 56,
@@ -65,7 +65,7 @@
    "searched": true
   },
   "10": {
-   "items": 916,
+   "items": 927,
    "terms": 30,
    "covered10": 29,
    "covered1": 30,
@@ -86,7 +86,7 @@
    "searched": true
   },
   "13": {
-   "items": 904,
+   "items": 905,
    "terms": 33,
    "covered10": 33,
    "covered1": 33,
@@ -100,14 +100,14 @@
    "searched": true
   },
   "15": {
-   "items": 876,
+   "items": 877,
    "terms": 59,
    "covered10": 53,
    "covered1": 58,
    "searched": true
   },
   "16": {
-   "items": 711,
+   "items": 718,
    "terms": 25,
    "covered10": 22,
    "covered1": 25,
@@ -128,7 +128,7 @@
    "searched": true
   },
   "19": {
-   "items": 839,
+   "items": 840,
    "terms": 26,
    "covered10": 26,
    "covered1": 26,
@@ -177,7 +177,7 @@
    "searched": true
   },
   "26": {
-   "items": 1316,
+   "items": 1317,
    "terms": 48,
    "covered10": 45,
    "covered1": 48,
@@ -359,7 +359,7 @@
    "searched": true
   },
   "52": {
-   "items": 944,
+   "items": 945,
    "terms": 35,
    "covered10": 32,
    "covered1": 35,
@@ -499,7 +499,7 @@
    "searched": true
   },
   "72": {
-   "items": 471,
+   "items": 472,
    "terms": 16,
    "covered10": 16,
    "covered1": 16,
@@ -534,7 +534,7 @@
    "searched": true
   },
   "77": {
-   "items": 700,
+   "items": 701,
    "terms": 25,
    "covered10": 22,
    "covered1": 25,
@@ -688,14 +688,14 @@
    "searched": true
   },
   "99": {
-   "items": 481,
+   "items": 482,
    "terms": 13,
    "covered10": 13,
    "covered1": 13,
    "searched": true
   },
   "100": {
-   "items": 620,
+   "items": 621,
    "terms": 19,
    "covered10": 18,
    "covered1": 19,
